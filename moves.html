@@ -79,24 +79,47 @@
 
         .map-title {
             font-family: 'Isometra', sans-serif;
-            background: linear-gradient(to right, transparent, #1B2A44 25%, #1B2A44 75%, transparent);
-            color: #ffffff;
             position: relative;
-            width: 80%;
-            padding: 8px 40px;
+            width: fit-content;
+            max-width: calc(100% - 32px);
+            margin: 0 auto 25px;
+            background: var(--card);
+            color: var(--text);
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 0.8px;
+            padding: 10px 28px;
             box-sizing: border-box;
-            border-radius: 6px;
+            border-radius: 999px;
+            border: 1px solid rgba(100, 181, 246, 0.55);
+            box-shadow: 0 0 14px rgba(100, 181, 246, 0.22), inset 0 0 10px rgba(27, 42, 68, 0.35);
             display: flex;
             align-items: center;
             justify-content: center;
-            min-height: 36px;
-            text-align: center;
-            margin-bottom: 25px;
-            font-size: 20px;
-            font-weight: bold;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
+            min-height: 42px;
+        }
+
+        .map-title::before,
+        .map-title::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 110px;
+            max-width: 18vw;
+            height: 2px;
+            pointer-events: none;
+        }
+
+        .map-title::before {
+            right: calc(100% + 14px);
+            background: linear-gradient(to left, #64b5f6 0%, rgba(100, 181, 246, 0.35) 55%, transparent 100%);
+        }
+
+        .map-title::after {
+            left: calc(100% + 14px);
+            background: linear-gradient(to right, #64b5f6 0%, rgba(100, 181, 246, 0.35) 55%, transparent 100%);
         }
 
         /* --- FILTROS --- */
@@ -446,6 +469,27 @@
             /* AJUSTE HEADER MOBILE */
             .header { justify-content: flex-end; }
             .logo { width: 150px; }
+
+            .map-title {
+                font-size: 13px;
+                letter-spacing: 0.5px;
+                padding: 5px 14px;
+                min-height: 28px;
+            }
+
+            .map-title::before,
+            .map-title::after {
+                width: 36px;
+                max-width: 10vw;
+            }
+
+            .map-title::before {
+                right: calc(100% + 6px);
+            }
+
+            .map-title::after {
+                left: calc(100% + 6px);
+            }
 
             .custom-select { max-width: 48%; }
             #searchInput { width: 100%; }
