@@ -1,3 +1,17 @@
+/* CONFIGURAÇÃO DOS BOTÕES DO MENU
+   Para adicionar um novo botão futuramente, basta incluir um novo objeto aqui:
+   { page: "nova.html", id: "menuNova", pt: "✨ Nova Página", en: "✨ New Page" } */
+const MENU_ITEMS = [
+  { page: "index.html",     id: "menuHome",     pt: "🏠 Início",          en: "🏠 Home" },
+  { page: "anidex.html",     id: "menuAnidex",   pt: "📖 Anidex",          en: "📖 Anidex" },
+  { page: "moves.html",      id: "menuMoves",    pt: "⚔️ Lista de Moves",  en: "⚔ Moves List" },
+  { page: "calculator.html", id: "menuCalc",     pt: "🔥 Calculadora",     en: "🔥 Calculator" },
+  { page: "items.html",      id: "menuItems",    pt: "🗂 Itens",           en: "🗂 Items" },
+  { page: "maps.html",       id: "menuMaps",     pt: "🗺 Mapas",           en: "🗺 Maps" },
+  { page: "trainer.html",    id: "menuTrainers", pt: "🤵‍♂ Treinadores",   en: "🤵‍♂️ Trainers" },
+  { page: "update-log.html", id: "menuUpdate",   pt: "📝 Update Log",      en: "📝 Update Log" }
+];
+
 /* CARREGAMENTO DO MENU */
 fetch("menu.html")
   .then(res => res.text())
@@ -54,16 +68,7 @@ function setActivePage() {
   const current = location.pathname.split("/").pop() || "index.html";
 
   // Mapeamento dos IDs dos links (o logotipo não entra aqui pois não é mais um link)
-  const pages = {
-    "index.html": "menuHome",
-    "anidex.html": "menuAnidex",
-    "moves.html": "menuMoves",
-    "calculator.html": "menuCalc",
-    "items.html": "menuItems",
-    "maps.html": "menuMaps",
-    "trainer.html": "menuTrainers",
-    "update-log.html": "menuUpdate"
-  };
+  const pages = Object.fromEntries(MENU_ITEMS.map(item => [item.page, item.id]));
 
   // Remove classes active de todos os links para evitar duplicidade
   document.querySelectorAll(".side-menu a").forEach(link => link.classList.remove("active"));
@@ -78,47 +83,13 @@ function setActivePage() {
 window.updateMenuLang = function() {
   const lang = getLang();
 
-  const text = {
-    pt: {
-      home: "🏠 Início",
-      anidex: "📖 Anidex",
-      moves: "⚔️ Lista de Moves",
-      calc: "🔥 Calculadora",
-      items: "🗂 Itens",
-      maps: "🗺 Mapas",
-      trainers: "🤵‍♂️️ Treinadores",
-      update: "📝 Update Log"
-    },
-    en: {
-      home: "🏠 Home",
-      anidex: "📖 Anidex",
-      moves: "⚔️️ Moves List",
-      calc: "🔥 Calculator",
-      items: "🗂 Items",
-      maps: "🗺 Maps",
-      trainers: "🤵‍♂️ Trainers",
-      update: "📝 Update Log"
-    }
-  };
-
-  const mapping = {
-    "menuHome": "home",
-    "menuAnidex": "anidex",
-    "menuMoves": "moves",
-    "menuCalc": "calc",
-    "menuItems": "items",
-    "menuMaps": "maps",
-    "menuTrainers": "trainers",
-    "menuUpdate": "update"
-  };
-
-  for (let id in mapping) {
-    const element = document.getElementById(id);
-    if (element) {
+  MENU_ITEMS.forEach(item => {
+    const element = document.getElementById(item.id);
+    if (element && item[lang] !== undefined) {
       // Mantém a estrutura de ícones e texto baseada no idioma selecionado
-      element.innerHTML = text[lang][mapping[id]];
+      element.innerHTML = item[lang];
     }
-  }
+  });
 };
 
 // Escuta mudanças no localStorage para trocar o idioma em tempo real
