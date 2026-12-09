@@ -57,6 +57,69 @@
             padding: 40px 0; /* Aumentado para acomodar FAQ */
         }
 
+        /* LAYOUT DESKTOP COM BOTÕES 2x3 À DIREITA DOS CONTAINERS */
+        .page-layout {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            width: 100%;
+            max-width: 900px;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .shortcuts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            background: var(--card);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,.15);
+            transition: background 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .shortcut-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100px;
+            height: 100px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: transform 0.2s ease, background 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        .shortcut-btn:hover {
+            background: var(--hover);
+            transform: translateY(-2px);
+        }
+
+        .shortcut-btn img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+        }
+
         /* CONTAINER PRINCIPAL */
         .container, .credits-container, .faq-container {
             background: var(--card);
@@ -68,6 +131,13 @@
             text-align: center;
             box-shadow: 0 10px 25px rgba(0,0,0,.15);
             transition: background 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .left-column .container,
+        .left-column .credits-container,
+        .left-column .faq-container {
+            width: 100%;
         }
 
         .credits-container, .faq-container {
@@ -168,7 +238,43 @@
         /* MOBILE */
         @media (max-width: 480px) {
             body { padding: 20px 0; justify-content: flex-start; }
+            .page-layout {
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+                padding: 0;
+                max-width: none;
+            }
+            .left-column {
+                display: contents;
+            }
             .container, .credits-container, .faq-container { width: 85%; padding: 24px 20px; }
+            .credits-container, .faq-container { padding: 20px; }
+            .shortcuts-grid {
+                order: 2;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+                width: 85%;
+                max-width: 420px;
+                margin-top: 20px;
+                padding: 16px;
+            }
+            .shortcut-btn {
+                width: 100%;
+                height: 84px;
+                font-size: 11px;
+                gap: 6px;
+            }
+            .shortcut-btn img {
+                width: 34px;
+                height: 34px;
+            }
+            .faq-container {
+                order: 3;
+            }
+            .credits-container {
+                order: 4;
+            }
             h1 { font-size: 22px; }
             .logo { width: 200px; }
         }
@@ -177,32 +283,63 @@
 
 <body>
 
-    <main class="container">
-        <img src="assets/Pocket-Anime-logo.png" class="logo" alt="Pocket Anime Logo">
+    <div class="page-layout">
+        <div class="left-column">
+            <main class="container">
+                <img src="assets/Pocket-Anime-logo.png" class="logo" alt="Pocket Anime Logo">
 
-        <p id="description"></p>
-        <p id="subDescription"></p>
+                <p id="description"></p>
+                <p id="subDescription"></p>
 
-        <a href="https://discord.gg/pocketanime" target="_blank" class="discord-btn">
-            <img 
-                src="assets/discordofficial_botton.png" 
-                data-hover="assets/discordofficial_botton_on.png" 
-                class="discord-img" 
-                alt="Official Discord">
-        </a>
-    </main>
+                <a href="https://discord.gg/pocketanime" target="_blank" class="discord-btn">
+                    <img 
+                        src="assets/discordofficial_botton.png" 
+                        data-hover="assets/discordofficial_botton_on.png" 
+                        class="discord-img" 
+                        alt="Official Discord">
+                </a>
+            </main>
 
-    <section class="faq-container">
-        <h2 class="faq-title">FAQ</h2>
-        <div id="faqList"></div>
-    </section>
+            <section class="faq-container">
+                <h2 class="faq-title">FAQ</h2>
+                <div id="faqList"></div>
+            </section>
 
-    <footer class="credits-container">
-        <h2 id="creditsTitle"></h2>
-        <p><strong id="creditsCreatorLabel"></strong><br><span id="creditsCreatorText"></span></p>
-        <p><strong id="creditsHelpersLabel"></strong><br><span id="creditsHelpersText"></span></p>
-        <p><strong id="creditsToolsLabel"></strong><br><span id="creditsToolsText"></span></p>
-    </footer>
+            <footer class="credits-container">
+                <h2 id="creditsTitle"></h2>
+                <p><strong id="creditsCreatorLabel"></strong><br><span id="creditsCreatorText"></span></p>
+                <p><strong id="creditsHelpersLabel"></strong><br><span id="creditsHelpersText"></span></p>
+                <p><strong id="creditsToolsLabel"></strong><br><span id="creditsToolsText"></span></p>
+            </footer>
+        </div>
+
+        <nav class="shortcuts-grid" aria-label="Shortcuts">
+            <a href="anidex.html" class="shortcut-btn">
+                <img src="assets/icons/anidex_icon.png" alt="Anidex">
+                <span>Anidex</span>
+            </a>
+            <a href="calculator.html" class="shortcut-btn">
+                <img src="assets/icons/calculator_icon.png" alt="Calculator">
+                <span>Calculator</span>
+            </a>
+            <a href="items.html" class="shortcut-btn">
+                <img src="assets/icons/items_icon.png" alt="Items">
+                <span>Items</span>
+            </a>
+            <a href="maps.html" class="shortcut-btn">
+                <img src="assets/icons/maps_icon.png" alt="Maps">
+                <span>Maps</span>
+            </a>
+            <a href="moves.html" class="shortcut-btn">
+                <img src="assets/icons/moves_icon.png" alt="Moves">
+                <span>Moves</span>
+            </a>
+            <a href="trainer.html" class="shortcut-btn">
+                <img src="assets/icons/trainer_icon.png" alt="Trainer">
+                <span>Trainer</span>
+            </a>
+        </nav>
+    </div>
 
     <div class="lang-toggle">
         <button id="langBtn"></button>
