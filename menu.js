@@ -1,15 +1,16 @@
 /* CONFIGURAÇÃO DOS BOTÕES DO MENU
    Para adicionar um novo botão futuramente, basta incluir um novo objeto aqui:
-   { page: "nova.html", id: "menuNova", pt: "✨ Nova Página", en: "✨ New Page" } */
+   { page: "nova.html", id: "menuNova", pt: "Nova Página", en: "New Page" }
+   O ícone será buscado automaticamente em: assets/icons/<nome_sem_html>_icon.png */
 const MENU_ITEMS = [
-  { page: "index.html",     id: "menuHome",     pt: "🏠 Início",          en: "🏠 Home" },
-  { page: "anidex.html",     id: "menuAnidex",   pt: "📖 Anidex",          en: "📖 Anidex" },
-  { page: "moves.html",      id: "menuMoves",    pt: "⚔️ Lista de Moves",  en: "⚔ Moves List" },
-  { page: "calculator.html", id: "menuCalc",     pt: "🔥 Calculadora",     en: "🔥 Calculator" },
-  { page: "items.html",      id: "menuItems",    pt: "🗂 Itens",           en: "🗂 Items" },
-  { page: "maps.html",       id: "menuMaps",     pt: "🗺 Mapas",           en: "🗺 Maps" },
-  { page: "trainer.html",    id: "menuTrainers", pt: "🤵‍♂ Treinadores",   en: "🤵‍♂️ Trainers" },
-  { page: "update-log.html", id: "menuUpdate",   pt: "📝 Update Log",      en: "📝 Update Log" }
+  { page: "index.html",     id: "menuHome",     pt: "Início",          en: "Home" },
+  { page: "anidex.html",     id: "menuAnidex",   pt: "Anidex",          en: "Anidex" },
+  { page: "moves.html",      id: "menuMoves",    pt: "Lista de Moves",  en: "Moves List" },
+  { page: "calculator.html", id: "menuCalc",     pt: "Calculadora",     en: "Calculator" },
+  { page: "items.html",      id: "menuItems",    pt: "Itens",           en: "Items" },
+  { page: "maps.html",       id: "menuMaps",     pt: "Mapas",           en: "Maps" },
+  { page: "trainer.html",    id: "menuTrainers", pt: "Treinadores",     en: "Trainers" },
+  { page: "update-log.html", id: "menuUpdate",   pt: "Update Log",      en: "Update Log" }
 ];
 
 /* CARREGAMENTO DO MENU */
@@ -25,6 +26,11 @@ fetch("menu.html")
 
 function getLang() {
   return localStorage.getItem("siteLang") || "pt";
+}
+
+function getIconPath(page) {
+  const pageName = page.replace(/\.html$/i, "");
+  return `assets/icons/${pageName}_icon.png`;
 }
 
 function initMenu() {
@@ -86,8 +92,9 @@ window.updateMenuLang = function() {
   MENU_ITEMS.forEach(item => {
     const element = document.getElementById(item.id);
     if (element && item[lang] !== undefined) {
-      // Mantém a estrutura de ícones e texto baseada no idioma selecionado
-      element.innerHTML = item[lang];
+      const iconSrc = getIconPath(item.page);
+      // Mantém o ícone à esquerda e o texto traduzido alinhado
+      element.innerHTML = `<img src="${iconSrc}" alt="" class="menu-icon" aria-hidden="true"><span class="menu-label">${item[lang]}</span>`;
     }
   });
 };
