@@ -57,6 +57,64 @@
             padding: 40px 0; /* Aumentado para acomodar FAQ */
         }
 
+        /* LAYOUT PADRÃO / DESKTOP (BOTÕES À DIREITA EM 2x3 SEM TOCAR NOS CONTAINERS) */
+        .page-layout {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 28px;
+            width: 100%;
+            max-width: 780px;
+        }
+
+        .main-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .quick-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 105px);
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .quick-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--card);
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 14px;
+            padding: 14px 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,.15);
+            transition: background 0.25s ease, transform 0.2s ease;
+            text-align: center;
+        }
+
+        .quick-btn:hover {
+            background: var(--hover);
+            transform: translateY(-3px);
+        }
+
+        .quick-btn img {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            margin-bottom: 6px;
+        }
+
+        .quick-btn span {
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
         /* CONTAINER PRINCIPAL */
         .container, .credits-container, .faq-container {
             background: var(--card);
@@ -73,103 +131,6 @@
         .credits-container, .faq-container {
             margin-top: 20px;
             padding: 20px 25px;
-        }
-
-        /* BOTÕES DE ATALHO (SEM CONTAINER ENVOLVENTE) */
-        .quick-links {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            max-width: 420px;
-            width: 90%;
-            margin-top: 20px;
-        }
-
-        .quick-link-btn {
-            background: var(--card);
-            color: var(--text);
-            border-radius: 14px;
-            padding: 12px 8px;
-            text-decoration: none;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            box-shadow: 0 10px 25px rgba(0,0,0,.15);
-            transition: background 0.25s ease, transform 0.2s ease;
-        }
-
-        .quick-link-btn:hover {
-            background: var(--hover);
-            transform: translateY(-2px);
-        }
-
-        .quick-link-btn img {
-            width: 34px;
-            height: 34px;
-            object-fit: contain;
-        }
-
-        .quick-link-btn span {
-            font-size: 12px;
-            font-weight: 600;
-            line-height: 1.2;
-            text-align: center;
-        }
-
-        /* DESKTOP: BOTÕES NA DIREITA DOS CONTAINERS, POSIÇÃO 2x3 */
-        @media (min-width: 481px) {
-            body {
-                display: grid;
-                grid-template-columns: minmax(0, 420px) auto;
-                column-gap: 20px;
-                justify-content: center;
-                align-content: center;
-            }
-
-            .container {
-                grid-column: 1;
-                grid-row: 1;
-                width: 100%;
-                max-width: 420px;
-            }
-
-            .faq-container {
-                grid-column: 1;
-                grid-row: 2;
-                width: 100%;
-                max-width: 420px;
-            }
-
-            .credits-container {
-                grid-column: 1;
-                grid-row: 3;
-                width: 100%;
-                max-width: 420px;
-            }
-
-            .quick-links {
-                grid-column: 2;
-                grid-row: 1 / span 3;
-                align-self: center;
-                grid-template-columns: repeat(2, 105px);
-                gap: 12px;
-                width: auto;
-                max-width: none;
-                margin-top: 0;
-            }
-
-            .quick-link-btn {
-                width: 105px;
-                height: 105px;
-                padding: 10px 6px;
-                box-sizing: border-box;
-            }
-
-            .lang-toggle {
-                grid-column: 1 / -1;
-            }
         }
 
         /* FAQ STYLE (Igual maps.html) */
@@ -265,16 +226,34 @@
         /* MOBILE */
         @media (max-width: 480px) {
             body { padding: 20px 0; justify-content: flex-start; }
-            .container, .credits-container, .faq-container, .quick-links { width: 85%; }
-            .container, .credits-container, .faq-container { padding: 24px 20px; }
-            .quick-links {
+            .page-layout {
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+                max-width: 100%;
+            }
+            .main-column {
+                display: contents;
+            }
+            .container, .credits-container, .faq-container { width: 85%; padding: 24px 20px; }
+            .container { order: 1; }
+            .quick-buttons {
+                order: 2;
                 grid-template-columns: repeat(3, 1fr);
-                gap: 8px;
+                width: 100%;
+                max-width: 100%;
+                box-sizing: border-box;
+                padding: 0 12px;
                 margin-top: 20px;
+                gap: 10px;
             }
-            .quick-link-btn {
-                padding: 10px 4px;
+            .quick-btn {
+                width: 100%;
+                box-sizing: border-box;
+                padding: 12px 6px;
             }
+            .faq-container { order: 3; }
+            .credits-container { order: 4; }
             h1 { font-size: 22px; }
             .logo { width: 200px; }
         }
@@ -283,59 +262,38 @@
 
 <body>
 
-    <main class="container">
-        <img src="assets/Pocket-Anime-logo.png" class="logo" alt="Pocket Anime Logo">
+    <div class="page-layout">
+        <div class="main-column">
+            <main class="container">
+                <img src="assets/Pocket-Anime-logo.png" class="logo" alt="Pocket Anime Logo">
 
-        <p id="description"></p>
-        <p id="subDescription"></p>
+                <p id="description"></p>
+                <p id="subDescription"></p>
 
-        <a href="https://discord.gg/pocketanime" target="_blank" class="discord-btn">
-            <img 
-                src="assets/discordofficial_botton.png" 
-                data-hover="assets/discordofficial_botton_on.png" 
-                class="discord-img" 
-                alt="Official Discord">
-        </a>
-    </main>
+                <a href="https://discord.gg/pocketanime" target="_blank" class="discord-btn">
+                    <img 
+                        src="assets/discordofficial_botton.png" 
+                        data-hover="assets/discordofficial_botton_on.png" 
+                        class="discord-img" 
+                        alt="Official Discord">
+                </a>
+            </main>
 
-    <nav class="quick-links" aria-label="Pages">
-        <a href="anidex.html" class="quick-link-btn">
-            <img src="assets/icons/anidex_icon.png" alt="">
-            <span id="labelAnidex"></span>
-        </a>
-        <a href="calculator.html" class="quick-link-btn">
-            <img src="assets/icons/calculator_icon.png" alt="">
-            <span id="labelCalculator"></span>
-        </a>
-        <a href="items.html" class="quick-link-btn">
-            <img src="assets/icons/items_icon.png" alt="">
-            <span id="labelItems"></span>
-        </a>
-        <a href="maps.html" class="quick-link-btn">
-            <img src="assets/icons/maps_icon.png" alt="">
-            <span id="labelMaps"></span>
-        </a>
-        <a href="moves.html" class="quick-link-btn">
-            <img src="assets/icons/moves_icon.png" alt="">
-            <span id="labelMoves"></span>
-        </a>
-        <a href="trainer.html" class="quick-link-btn">
-            <img src="assets/icons/trainer_icon.png" alt="">
-            <span id="labelTrainer"></span>
-        </a>
-    </nav>
+            <section class="faq-container">
+                <h2 class="faq-title">FAQ</h2>
+                <div id="faqList"></div>
+            </section>
 
-    <section class="faq-container">
-        <h2 class="faq-title">FAQ</h2>
-        <div id="faqList"></div>
-    </section>
+            <footer class="credits-container">
+                <h2 id="creditsTitle"></h2>
+                <p><strong id="creditsCreatorLabel"></strong><br><span id="creditsCreatorText"></span></p>
+                <p><strong id="creditsHelpersLabel"></strong><br><span id="creditsHelpersText"></span></p>
+                <p><strong id="creditsToolsLabel"></strong><br><span id="creditsToolsText"></span></p>
+            </footer>
+        </div>
 
-    <footer class="credits-container">
-        <h2 id="creditsTitle"></h2>
-        <p><strong id="creditsCreatorLabel"></strong><br><span id="creditsCreatorText"></span></p>
-        <p><strong id="creditsHelpersLabel"></strong><br><span id="creditsHelpersText"></span></p>
-        <p><strong id="creditsToolsLabel"></strong><br><span id="creditsToolsText"></span></p>
-    </footer>
+        <nav class="quick-buttons" id="quickButtons" aria-label="Quick navigation"></nav>
+    </div>
 
     <div class="lang-toggle">
         <button id="langBtn"></button>
@@ -345,19 +303,20 @@
         const preloadDiscord = new Image();
         preloadDiscord.src = "assets/discordofficial_botton_on.png";
 
+        const quickButtons = [
+            { href: "anidex.html", icon: "assets/icons/anidex_icon.png", pt: "Anidex", en: "Anidex" },
+            { href: "calculator.html", icon: "assets/icons/calculator_icon.png", pt: "Calculadora", en: "Calculator" },
+            { href: "items.html", icon: "assets/icons/items_icon.png", pt: "Itens", en: "Items" },
+            { href: "maps.html", icon: "assets/icons/maps_icon.png", pt: "Mapas", en: "Maps" },
+            { href: "moves.html", icon: "assets/icons/moves_icon.png", pt: "Moves", en: "Moves" },
+            { href: "trainer.html", icon: "assets/icons/trainer_icon.png", pt: "Treinador", en: "Trainer" }
+        ];
+
         const texts = {
             pt: {
                 description: "Site criado com o objetivo de ajudar a todos que gostam de Pocket Anime. Clique nas 3 barrinhas do canto esquerdo superior para selecionar uma das funcionalidades do Site.",
                 subDescription: "Abaixo está o Discord Oficial do Pocket Anime.",
                 langBtn: "🇧🇷 PT",
-                nav: {
-                    anidex: "Anidex",
-                    calculator: "Calculadora",
-                    items: "Itens",
-                    maps: "Mapas",
-                    moves: "Movimentos",
-                    trainer: "Treinadores"
-                },
                 creditsTitle: "Créditos",
                 creditsCreatorLabel: "Criador:",
                 creditsCreatorText: "Kawakizin – Discord (Kawaki1963)",
@@ -379,14 +338,6 @@
                 description: "Site created to help everyone who enjoys Pocket Anime. Click on the three bars in the upper left corner to select one of the Site's features.",
                 subDescription: "Below is the official Pocket Anime Discord server.",
                 langBtn: "🇺🇸 EN",
-                nav: {
-                    anidex: "Anidex",
-                    calculator: "Calculator",
-                    items: "Items",
-                    maps: "Maps",
-                    moves: "Moves",
-                    trainer: "Trainer"
-                },
                 creditsTitle: "Credits",
                 creditsCreatorLabel: "Creator:",
                 creditsCreatorText: "Kawakizin – Discord (Kawaki1963)",
@@ -407,6 +358,23 @@
         };
 
         let lang = localStorage.getItem("siteLang") || "pt";
+
+        function renderQuickButtons() {
+            const container = document.getElementById("quickButtons");
+            if (!container) return;
+            container.innerHTML = "";
+            quickButtons.forEach(btn => {
+                const a = document.createElement("a");
+                a.href = btn.href;
+                a.className = "quick-btn";
+                const label = btn[lang] || btn.en || btn.pt;
+                a.innerHTML = `
+                    <img src="${btn.icon}" alt="${label}">
+                    <span>${label}</span>
+                `;
+                container.appendChild(a);
+            });
+        }
 
         // Cria a estrutura do FAQ apenas uma vez
         function renderFAQ() {
@@ -434,12 +402,6 @@
             document.getElementById("description").textContent = t.description;
             document.getElementById("subDescription").textContent = t.subDescription;
             document.getElementById("langBtn").textContent = t.langBtn;
-            document.getElementById("labelAnidex").textContent = t.nav.anidex;
-            document.getElementById("labelCalculator").textContent = t.nav.calculator;
-            document.getElementById("labelItems").textContent = t.nav.items;
-            document.getElementById("labelMaps").textContent = t.nav.maps;
-            document.getElementById("labelMoves").textContent = t.nav.moves;
-            document.getElementById("labelTrainer").textContent = t.nav.trainer;
             document.getElementById("creditsTitle").textContent = t.creditsTitle;
             document.getElementById("creditsCreatorLabel").textContent = t.creditsCreatorLabel;
             document.getElementById("creditsCreatorText").textContent = t.creditsCreatorText;
@@ -447,6 +409,8 @@
             document.getElementById("creditsHelpersText").textContent = t.creditsHelpersText;
             document.getElementById("creditsToolsLabel").textContent = t.creditsToolsLabel;
             document.getElementById("creditsToolsText").textContent = t.creditsToolsText;
+
+            renderQuickButtons();
 
             const faqItems = document.querySelectorAll(".faq-item");
             if (faqItems.length === 0) {
