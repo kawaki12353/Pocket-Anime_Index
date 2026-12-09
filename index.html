@@ -57,60 +57,6 @@
             padding: 40px 0; /* Aumentado para acomodar FAQ */
         }
 
-        /* LAYOUT DESKTOP (CONTAINERS NA ESQUERDA E BOTÕES 2x3 NA DIREITA) */
-        .page-wrapper {
-            display: flex;
-            flex-direction: row;
-            align-items: flex-start;
-            justify-content: center;
-            gap: 24px;
-            width: 100%;
-            max-width: 720px;
-            padding: 0 20px;
-            box-sizing: border-box;
-        }
-
-        .containers-column {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            flex: 1;
-            max-width: 470px;
-            width: 100%;
-        }
-
-        .nav-buttons-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 14px;
-            flex-shrink: 0;
-        }
-
-        .nav-icon-btn {
-            background: var(--card);
-            color: var(--text);
-            border-radius: 16px;
-            width: 82px;
-            height: 82px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            box-shadow: 0 10px 25px rgba(0,0,0,.15);
-            transition: background 0.3s ease, transform 0.2s ease;
-        }
-
-        .nav-icon-btn:hover {
-            background: var(--hover);
-            transform: scale(1.05);
-        }
-
-        .nav-icon-btn img {
-            width: 44px;
-            height: 44px;
-            object-fit: contain;
-        }
-
         /* CONTAINER PRINCIPAL */
         .container, .credits-container, .faq-container {
             background: var(--card);
@@ -219,42 +165,108 @@
             font-weight: bold;
         }
 
+        /* BOTÕES DE ATALHO (PADRÃO: DIREITA DOS CONTAINERS, 2x3) */
+        .page-layout {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 24px;
+            width: 100%;
+        }
+
+        .left-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 90%;
+            max-width: 470px;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            position: sticky;
+            top: 40px;
+        }
+
+        .quick-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 84px;
+            height: 84px;
+            background: var(--card);
+            color: var(--text);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,.15);
+            text-decoration: none;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .quick-btn:hover {
+            background: var(--hover);
+            transform: translateY(-2px);
+        }
+
+        .quick-btn img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+        }
+
         /* MOBILE */
         @media (max-width: 480px) {
             body { padding: 20px 0; justify-content: flex-start; }
-            .page-wrapper {
-                flex-direction: column;
-                align-items: center;
-                gap: 0;
-                padding: 0;
-            }
-            .containers-column {
-                display: contents;
-            }
-            .container { order: 1; }
-            .nav-buttons-grid {
-                order: 2;
-                grid-template-columns: repeat(3, 1fr);
-                margin-top: 20px;
-                gap: 12px;
-            }
-            .nav-icon-btn {
-                width: 76px;
-                height: 76px;
-            }
-            .faq-container { order: 3; }
-            .credits-container { order: 4; }
             .container, .credits-container, .faq-container { width: 85%; padding: 24px 20px; }
             h1 { font-size: 22px; }
             .logo { width: 200px; }
+
+            .page-layout {
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+            }
+
+            .left-stack {
+                display: contents;
+            }
+
+            .container {
+                order: 1;
+            }
+
+            .quick-links {
+                order: 2;
+                position: static;
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+                width: calc(85% + 40px);
+                max-width: 420px;
+                margin-top: 20px;
+            }
+
+            .quick-btn {
+                width: 100%;
+                height: 76px;
+            }
+
+            .faq-container {
+                order: 3;
+            }
+
+            .credits-container {
+                order: 4;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="page-wrapper">
-        <div class="containers-column">
+    <div class="page-layout">
+        <div class="left-stack">
             <main class="container">
                 <img src="assets/Pocket-Anime-logo.png" class="logo" alt="Pocket Anime Logo">
 
@@ -283,23 +295,23 @@
             </footer>
         </div>
 
-        <nav class="nav-buttons-grid" aria-label="Páginas">
-            <a href="anidex.html" class="nav-icon-btn" title="Anidex">
+        <nav class="quick-links" aria-label="Quick links">
+            <a href="anidex.html" class="quick-btn" aria-label="Anidex">
                 <img src="assets/icons/anidex_icon.png" alt="Anidex">
             </a>
-            <a href="calculator.html" class="nav-icon-btn" title="Calculator">
+            <a href="calculator.html" class="quick-btn" aria-label="Calculator">
                 <img src="assets/icons/calculator_icon.png" alt="Calculator">
             </a>
-            <a href="items.html" class="nav-icon-btn" title="Items">
+            <a href="items.html" class="quick-btn" aria-label="Items">
                 <img src="assets/icons/items_icon.png" alt="Items">
             </a>
-            <a href="maps.html" class="nav-icon-btn" title="Maps">
+            <a href="maps.html" class="quick-btn" aria-label="Maps">
                 <img src="assets/icons/maps_icon.png" alt="Maps">
             </a>
-            <a href="moves.html" class="nav-icon-btn" title="Moves">
+            <a href="moves.html" class="quick-btn" aria-label="Moves">
                 <img src="assets/icons/moves_icon.png" alt="Moves">
             </a>
-            <a href="trainer.html" class="nav-icon-btn" title="Trainer">
+            <a href="trainer.html" class="quick-btn" aria-label="Trainer">
                 <img src="assets/icons/trainer_icon.png" alt="Trainer">
             </a>
         </nav>
